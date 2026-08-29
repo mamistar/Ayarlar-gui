@@ -1,0 +1,236 @@
+wait(0.1)
+local v_u_1 = game:GetService("Players")
+local v_u_2 = game:GetService("SocialService")
+local v_u_3 = game:GetService("Workspace")
+local v_u_4 = game:GetService("Lighting")
+local v_u_5 = script.Parent.AyarlarContainer
+local v6 = v_u_5.Main
+local v7 = v6.Scroll
+local v_u_8 = v_u_4:FindFirstChild("UIBlur")
+local v_u_9 = v7:FindFirstChild("GraphicsContainer")
+local v_u_10 = v_u_9:FindFirstChild("HighGraphics")
+local v_u_11 = v_u_9:FindFirstChild("MediumGraphics")
+local v_u_12 = v_u_9:FindFirstChild("LowGraphics")
+local v_u_13 = v_u_9:FindFirstChild("HighParticles")
+local v_u_14 = v_u_9:FindFirstChild("MediumParticles")
+local v_u_15 = v_u_9:FindFirstChild("LowParticles")
+local v16 = v7:FindFirstChild("SocialContainer"):FindFirstChild("InviteFriends")
+local v17 = v6:FindFirstChild("CloseSettings")
+v_u_4.ClockTime = 12
+v_u_4.GeographicLatitude = 40
+local v_u_18 = {}
+local function v_u_22(p19, p20) -- name: updateButtonSelection
+    -- upvalues: (copy) v_u_9
+    for _, v21 in pairs(v_u_9:GetChildren()) do
+        if v21:IsA("TextButton") and v21.Name:match(p20) then
+            v21.BackgroundColor3 = Color3.fromRGB(242, 242, 242)
+            v21.TextColor3 = Color3.fromRGB(20, 20, 20)
+        end
+    end
+    p19.BackgroundColor3 = Color3.fromRGB(10, 128, 255)
+    p19.TextColor3 = Color3.fromRGB(255, 255, 255)
+end
+local function v_u_28(p23) -- name: setGraphicsQuality
+    -- upvalues: (copy) v_u_4, (copy) v_u_3
+    if p23 == "Low" then
+        v_u_4.GlobalShadows = false
+        v_u_4.EnvironmentDiffuseScale = 0
+        v_u_4.EnvironmentSpecularScale = 0
+        for _, v24 in pairs(v_u_3:GetDescendants()) do
+            if v24:IsA("BasePart") then
+                if not v24:FindFirstChild("OldMaterial") then
+                    local v25 = Instance.new("StringValue")
+                    v25.Name = "OldMaterial"
+                    v25.Value = v24.Material.Name
+                    v25.Parent = v24
+                end
+                v24.Material = Enum.Material.SmoothPlastic
+            end
+        end
+    elseif p23 == "Medium" or p23 == "High" then
+        v_u_4.GlobalShadows = true
+        v_u_4.EnvironmentDiffuseScale = p23 == "High" and 1 or 0.3
+        v_u_4.EnvironmentSpecularScale = p23 == "High" and 1 or 0.3
+        for _, v26 in pairs(v_u_3:GetDescendants()) do
+            if v26:IsA("BasePart") then
+                local v27 = v26:FindFirstChild("OldMaterial")
+                if v27 then
+                    v26.Material = Enum.Material[v27.Value]
+                end
+            end
+        end
+    end
+end
+v_u_3.DescendantAdded:Connect(function(p29)
+    if p29:IsA("BasePart") and not p29:FindFirstChild("OldMaterial") then
+        local v30 = Instance.new("StringValue")
+        v30.Name = "OldMaterial"
+        v30.Value = p29.Material.Name
+        v30.Parent = p29
+    end
+end)
+local function v_u_36(p31) -- name: setParticles
+    -- upvalues: (copy) v_u_3, (copy) v_u_18
+    for _, v32 in pairs(v_u_3:GetDescendants()) do
+        if v32:IsA("ParticleEmitter") then
+            if not v_u_18[v32] then
+                local v33 = v_u_18
+                local v34 = {}
+                local v35
+                if v32:IsA("ParticleEmitter") then
+                    v35 = v32.Rate or nil
+                else
+                    v35 = nil
+                end
+                v34.Rate = v35
+                v33[v32] = v34
+            end
+            v32.Rate = p31 == "High" and 100 or (p31 == "Medium" and 50 or 10)
+        end
+    end
+end
+v_u_10.MouseButton1Click:Connect(function()
+    -- upvalues: (copy) v_u_28, (copy) v_u_22, (copy) v_u_10
+    v_u_28("High")
+    v_u_22(v_u_10, "Graphics")
+end)
+v_u_11.MouseButton1Click:Connect(function()
+    -- upvalues: (copy) v_u_28, (copy) v_u_22, (copy) v_u_11
+    v_u_28("Medium")
+    v_u_22(v_u_11, "Graphics")
+end)
+v_u_12.MouseButton1Click:Connect(function()
+    -- upvalues: (copy) v_u_4, (copy) v_u_3, (copy) v_u_22, (copy) v_u_12
+    v_u_4.GlobalShadows = false
+    v_u_4.EnvironmentDiffuseScale = 0
+    v_u_4.EnvironmentSpecularScale = 0
+    for _, v37 in pairs(v_u_3:GetDescendants()) do
+        if v37:IsA("BasePart") then
+            if not v37:FindFirstChild("OldMaterial") then
+                local v38 = Instance.new("StringValue")
+                v38.Name = "OldMaterial"
+                v38.Value = v37.Material.Name
+                v38.Parent = v37
+            end
+            v37.Material = Enum.Material.SmoothPlastic
+        end
+    end
+    v_u_22(v_u_12, "Graphics")
+end)
+v_u_13.MouseButton1Click:Connect(function()
+    -- upvalues: (copy) v_u_36, (copy) v_u_22, (copy) v_u_13
+    v_u_36("High")
+    v_u_22(v_u_13, "Particles")
+end)
+v_u_14.MouseButton1Click:Connect(function()
+    -- upvalues: (copy) v_u_36, (copy) v_u_22, (copy) v_u_14
+    v_u_36("Medium")
+    v_u_22(v_u_14, "Particles")
+end)
+v_u_15.MouseButton1Click:Connect(function()
+    -- upvalues: (copy) v_u_36, (copy) v_u_22, (copy) v_u_15
+    v_u_36("Low")
+    v_u_22(v_u_15, "Particles")
+end)
+local v_u_39 = game:GetService("TweenService")
+local v_u_40 = TweenInfo.new(0.1)
+v17.MouseButton1Click:Connect(function()
+    -- upvalues: (copy) v_u_39, (copy) v_u_5, (copy) v_u_40, (copy) v_u_3, (copy) v_u_8
+    v_u_39:Create(v_u_5, v_u_40, {
+        ["BackgroundTransparency"] = 1
+    }):Play()
+    for _, v41 in pairs(v_u_5:GetDescendants()) do
+        if v41:IsA("TextButton") then
+            v_u_39:Create(v41, v_u_40, {
+                ["BackgroundTransparency"] = 1
+            }):Play()
+            v_u_39:Create(v41, v_u_40, {
+                ["TextTransparency"] = 1
+            }):Play()
+        elseif v41:IsA("TextLabel") then
+            v_u_39:Create(v41, v_u_40, {
+                ["BackgroundTransparency"] = 1
+            }):Play()
+            v_u_39:Create(v41, v_u_40, {
+                ["TextTransparency"] = 1
+            }):Play()
+        elseif v41:IsA("UIStroke") then
+            v_u_39:Create(v41, v_u_40, {
+                ["Transparency"] = 1
+            }):Play()
+        elseif v41:IsA("TextBox") then
+            v_u_39:Create(v41, v_u_40, {
+                ["BackgroundTransparency"] = 1
+            }):Play()
+            v_u_39:Create(v41, v_u_40, {
+                ["TextTransparency"] = 1
+            }):Play()
+        elseif v41:IsA("ImageLabel") then
+            v_u_39:Create(v41, v_u_40, {
+                ["ImageTransparency"] = 1
+            }):Play()
+        elseif v41:IsA("ImageButton") then
+            v_u_39:Create(v41, v_u_40, {
+                ["ImageTransparency"] = 1
+            }):Play()
+        elseif v41:IsA("Frame") then
+            if v41.Name ~= "GamepassLock" then
+                if v41.Name ~= "List" then
+                    if v41.Name:match("Percentage") then
+                        v_u_39:Create(v41, v_u_40, {
+                            ["BackgroundTransparency"] = 1
+                        }):Play()
+                    elseif not v41.Name:match("Container") then
+                        v_u_39:Create(v41, v_u_40, {
+                            ["BackgroundTransparency"] = 1
+                        }):Play()
+                    end
+                end
+            end
+        elseif v41:IsA("ScrollingFrame") then
+            v_u_39:Create(v41, v_u_40, {
+                ["ScrollBarImageTransparency"] = 1
+            }):Play()
+        end
+    end
+    game:GetService("TweenService"):Create(v_u_3.CurrentCamera, TweenInfo.new(1, Enum.EasingStyle.Quint, Enum.EasingDirection.Out), {
+        ["FieldOfView"] = 70
+    }):Play()
+    game:GetService("TweenService"):Create(v_u_8, TweenInfo.new(1), {
+        ["Size"] = 0
+    }):Play()
+    local v42 = game:GetService("TweenService"):Create(v_u_5, TweenInfo.new(0.1), {
+        ["Position"] = UDim2.new(0.5, 0, 0.52, 0)
+    })
+    v42:Play()
+    v42.Completed:Wait()
+    script.Parent.Sounds.BackgroundMusic:Stop()
+    script.Parent.Sounds.BackgroundMusic.TimePosition = 0
+    v_u_5.Visible = false
+end)
+if v16 then
+    v16.MouseButton1Click:Connect(function()
+        -- upvalues: (copy) v_u_1, (copy) v_u_2
+        local v43 = v_u_1.LocalPlayer
+        if v43 then
+            v_u_2:PromptGameInvite(v43)
+        end
+    end)
+end
+local function v47(p44, p45) -- name: getSelectedButton
+    for _, v46 in pairs(p44:GetChildren()) do
+        if v46:IsA("TextButton") and (v46.BackgroundColor3 == Color3.fromRGB(10, 128, 255) and v46.Name:match(p45)) then
+            return v46
+        end
+    end
+    return nil
+end
+task.wait(0.5)
+local v48 = v47(v_u_9, "Graphics")
+if v48 then
+    v_u_28(v48.Name:gsub("Graphics", ""))
+end
+local v49 = v47(v_u_9, "Particles")
+if v49 then
+    v_u_36(v49.Name:gsub("Particles", ""))
+end
